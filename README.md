@@ -1,6 +1,6 @@
-# DiffusionPack — RAL 2026 Project Page
+# DiffusionPack — RA-L 2026 Project Page
 
-Academic project page for **DiffusionPack: Bin Packing with Custom Human Preferences**, submitted to the 10th Conference on Robot Learning (RAL 2026).
+Academic project page for **DiffusionPack: Offline Bin Packing with Custom Human Preferences** by Anurag Maurya, Shivam Vats, Gautham Balachandran and Ravi Prakash, published in *IEEE Robotics and Automation Letters* (RA-L), vol. 12, no. 1, pp. 726–733 ([doi:10.1109/LRA.2026.3752337](https://doi.org/10.1109/LRA.2026.3752337)).
 
 ## Structure
 
@@ -104,8 +104,8 @@ All content is in `docs/index.html` — no build system, no dependencies to inst
 
 | What to change | Where |
 |---|---|
-| Author names & affiliations | Search `Anonymous Author` in `index.html` |
-| Paper / arXiv / GitHub links | Search `href="#"` — replace with real URLs |
+| Author names & affiliations | `.authors` / `.affil` block in `index.html` |
+| Paper / IEEE RA-L / GitHub links | `.btn-row` in `index.html` (Code button is still `href="#"`) |
 | Robot video | Search `robot-video-placeholder` — replace with `<video>` or `<iframe>` |
 | BibTeX entry | Search `bibtex-text` |
 | Colour scheme | CSS variables at the top: `--accent`, `--ink`, `--paper`, etc. |

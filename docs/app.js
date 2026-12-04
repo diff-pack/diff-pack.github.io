@@ -32,10 +32,10 @@ const chartDefaults = {
 new Chart(document.getElementById('chart-ur-csd32'), {
   type: 'bar',
   data: {
-    labels: ['First Fit','DBLF+GA','RCQL','GUROBI','GUROBI*','Diffusion\n(ours)'],
+    labels: ['Extreme Point','DBLF+GA','RCQL','GUROBI','Diffusion\n(ours)'],
     datasets: [{
-      data: [53.2, 70.8, 62.6, 64.4, 77.6, 99.4],
-      backgroundColor: ['#c8c7c0','#c8c7c0','#c8c7c0','#c8c7c0','#c8c7c0', TEAL],
+      data: [79.8, 78.5, 62.6, 77.6, 99.4],
+      backgroundColor: ['#c8c7c0','#c8c7c0','#c8c7c0','#c8c7c0', TEAL],
       borderRadius: 4
     }]
   },
@@ -46,10 +46,10 @@ new Chart(document.getElementById('chart-ur-csd32'), {
 new Chart(document.getElementById('chart-ur-rsd32'), {
   type: 'bar',
   data: {
-    labels: ['First Fit','DBLF+GA','RCQL','GUROBI','GUROBI*','Diffusion\n(ours)'],
+    labels: ['Extreme Point','DBLF+GA','RCQL','GUROBI','Diffusion\n(ours)'],
     datasets: [{
-      data: [67.5, 67.5, 69.6, 64.9, 73.6, 85.7],
-      backgroundColor: ['#c8c7c0','#c8c7c0','#c8c7c0','#c8c7c0','#c8c7c0', TEAL],
+      data: [75.2, 80.5, 69.6, 73.6, 85.7],
+      backgroundColor: ['#c8c7c0','#c8c7c0','#c8c7c0','#c8c7c0', TEAL],
       borderRadius: 4
     }]
   },
@@ -62,9 +62,9 @@ new Chart(document.getElementById('chart-sr'), {
   data: {
     labels: ['5 Objects', '16 Objects', '32 Objects'],
     datasets: [
-      { label: 'DiffusionCCSP', data: [52, 5, 0], backgroundColor: '#c8c7c0', borderRadius: 3 },
-      { label: 'DiffusionPack', data: [71, 66, 62], backgroundColor: BLUE, borderRadius: 3 },
-      { label: 'DiffusionPack-LLM', data: [66, 59, 53], backgroundColor: BLUE_L, borderRadius: 3 }
+      { label: 'DiffusionCCSP', data: [50.0, 5.0, 0.0], backgroundColor: '#c8c7c0', borderRadius: 3 },
+      { label: 'DiffusionPack', data: [80.0, 76.5, 74.2], backgroundColor: BLUE, borderRadius: 3 },
+      { label: 'DiffusionPack-LLM', data: [72.5, 73.2, 67.0], backgroundColor: BLUE_L, borderRadius: 3 }
     ]
   },
   options: {

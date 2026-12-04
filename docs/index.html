@@ -111,7 +111,7 @@
     <div class="abstract-card">
       <div class="abstract-label">Abstract</div>
       <p class="abstract-text">
-        The three-dimensional bin packing problem (3D-BPP) is fundamental in robotic palletizing and warehouse automation, where systems must generate compact, feasible layouts that also satisfy user-defined requirements. Existing exact and heuristic methods scale poorly or cannot accommodate dynamic preferences, while learning-based approaches typically require retraining for new constraints. We present <strong>DiffusionPack</strong>, a planning framework that formulates 3D-BPP as a conditional generation problem and learns the joint distribution of complete packing layouts using a diffusion model. To ensure physical feasibility, diffusion outputs are refined through a projection mechanism guided by point-based heuristics. The method incorporates user guidance at inference: hard constraints are enforced through inpainting, and soft preferences are integrated via guidance functions. Natural language instructions are supported through an LLM that translates user input into constraint specifications. Real-world validation on a Franka robot demonstrate the applicability of our approach to practical robotic packing tasks.
+        The three-dimensional bin packing problem (3D-BPP) is fundamental in robotic palletizing and warehouse automation, where systems must generate compact, feasible layouts that also satisfy user-defined requirements. Existing exact and heuristic methods scale poorly or cannot accommodate dynamic preferences, while learning-based approaches typically require retraining for new constraints. We present <strong>DiffusionPack</strong>, a planning framework that formulates 3D-BPP as a conditional generation problem and learns the joint distribution of complete packing layouts using a diffusion model. To ensure physical feasibility, diffusion outputs are refined through a projection mechanism guided by point-based heuristics. The method incorporates user guidance at inference: hard constraints are enforced through inpainting, and soft preferences are integrated via guidance functions. Natural language instructions are supported through an LLM that translates user input into constraint specifications. Real-world experiments on a Franka robot demonstrate the feasibility of our approach to practical robotic packing tasks.
       </p>
     </div>
     <div id="overview-block" style="margin-top:2.5rem;">
@@ -347,21 +347,21 @@
         <div class="chart-title">Utility Rate — CSD-32</div>
         <div class="chart-sub">Higher is better · mean ± std over 5 seeds</div>
         <div style="position:relative;height:240px;">
-          <canvas id="chart-ur-csd32" role="img" aria-label="Bar chart showing utility rate on CSD-32 dataset for different methods">Utility rates: DiffusionPack-EMS 99.4, GUROBI* 77.6, DBLF+GA 70.8, RCQL 62.6</canvas>
+          <canvas id="chart-ur-csd32" role="img" aria-label="Bar chart showing utility rate on CSD-32 dataset for different methods">Utility rates: DiffusionPack-EMS 99.4, Extreme Point 79.8, DBLF+GA 78.5, GUROBI 77.6, RCQL 62.6</canvas>
         </div>
       </div>
       <div class="chart-card">
         <div class="chart-title">Utility Rate — RSD-32</div>
         <div class="chart-sub">Out-of-distribution generalization · 32 items</div>
         <div style="position:relative;height:240px;">
-          <canvas id="chart-ur-rsd32" role="img" aria-label="Bar chart showing utility rate on RSD-32 out-of-distribution dataset">Utility rates: DiffusionPack-EMS 85.7, GUROBI* 73.6, DBLF+GA 67.5, RCQL 69.6</canvas>
+          <canvas id="chart-ur-rsd32" role="img" aria-label="Bar chart showing utility rate on RSD-32 out-of-distribution dataset">Utility rates: DiffusionPack-EMS 85.7, DBLF+GA 80.5, Extreme Point 75.2, GUROBI 73.6, RCQL 69.6</canvas>
         </div>
       </div>
       <div class="chart-card">
         <div class="chart-title">Preference Satisfaction Rate</div>
-        <div class="chart-sub">vs. DiffusionCCSP · % of instances satisfying all constraints</div>
+        <div class="chart-sub">vs. DiffusionCCSP · % of 400 unseen instances satisfying all constraints (total SR)</div>
         <div style="position:relative;height:240px;">
-          <canvas id="chart-sr" role="img" aria-label="Grouped bar chart comparing success rate across object counts">SR: DiffusionPack 71/66/62, CCSP 52/5/0, DiffusionPack-LLM 66/59/53</canvas>
+          <canvas id="chart-sr" role="img" aria-label="Grouped bar chart comparing success rate across object counts">SR: DiffusionPack 80.0/76.5/74.2, CCSP 50.0/5.0/0.0, DiffusionPack-LLM 72.5/73.2/67.0</canvas>
         </div>
       </div>
     </div>
@@ -385,16 +385,18 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>First Fit (EP)</td><td>0.01</td><td>56.7</td><td>44.8</td><td>53.2</td><td>43.7</td><td>57.4</td><td>54.4</td><td>67.5</td><td>67.1</td></tr>
-            <tr><td>Key Point</td><td>0.04</td><td>61.3</td><td>53.5</td><td>60.1</td><td>53.5</td><td>63.0</td><td>66.4</td><td>69.7</td><td>69.9</td></tr>
-            <tr><td>BRKGA</td><td>1.20</td><td>58.9</td><td>45.4</td><td>58.1</td><td>45.3</td><td>64.7</td><td>57.6</td><td>71.1</td><td>68.3</td></tr>
-            <tr><td>DBLF + GA</td><td>1.44</td><td>94.5</td><td>82.0</td><td>70.8</td><td>60.3</td><td>71.4</td><td>58.1</td><td>67.5</td><td>65.3</td></tr>
+            <tr><td>Extreme Point (FF), 512 restarts</td><td>1.58</td><td>91.3</td><td>52.2</td><td>79.8</td><td>51.1</td><td>66.3</td><td>59.2</td><td>75.2</td><td>69.1</td></tr>
+            <tr><td>Key Point, 512 restarts</td><td>6.05</td><td>87.0</td><td>80.6</td><td>79.3</td><td>58.1</td><td>71.8</td><td>62.3</td><td>74.0</td><td>71.0</td></tr>
+            <tr><td>BRKGA, 512-decode budget</td><td>11.10</td><td>79.0</td><td>74.6</td><td>61.6</td><td>60.5</td><td>69.3</td><td>62.4</td><td>69.9</td><td>68.7</td></tr>
+            <tr><td>DBLF + GA, 512-decode budget</td><td>2.83</td><td>93.7</td><td>68.7</td><td>78.5</td><td>48.0</td><td>71.8</td><td>57.5</td><td>80.5</td><td>71.4</td></tr>
             <tr><td>RCQL</td><td>1.25</td><td>87.1</td><td>71.8</td><td>62.6</td><td>59.3</td><td>69.1</td><td>57.8</td><td>69.6</td><td>61.3</td></tr>
-            <tr><td>Ranked-Reward</td><td>360</td><td>49.3</td><td>53.8</td><td>50.9</td><td>57.6</td><td>61.9</td><td>64.3</td><td>71.8</td><td>72.0</td></tr>
+            <tr><td>Ranked-Reward</td><td>368.2</td><td>53.8</td><td>49.3</td><td>57.6</td><td>50.9</td><td>64.3</td><td>61.9</td><td>72.0</td><td>71.8</td></tr>
             <tr><td>GUROBI</td><td>63.22</td><td>97.1</td><td>81.8</td><td>77.6</td><td>69.3</td><td>74.8</td><td><strong>67.9</strong></td><td>73.6</td><td>68.3</td></tr>
-            <tr><td>Diffusion-Only</td><td>8.05</td><td>48.9</td><td>33.1</td><td>43.4</td><td>34.7</td><td>47.2</td><td>34.2</td><td>49.5</td><td>35.1</td></tr>
+            <tr><td>Uniform random + EP</td><td>0.52</td><td>91.2</td><td>83.5</td><td>75.9</td><td>71.7</td><td>66.1</td><td>54.5</td><td>76.5</td><td>70.4</td></tr>
+            <tr><td>Uniform random + EMS</td><td>1.31</td><td>86.0</td><td>74.1</td><td>69.3</td><td>63.3</td><td>63.1</td><td>40.4</td><td>70.9</td><td>67.3</td></tr>
+            <tr><td>Diffusion-Only</td><td>5.05</td><td>48.9</td><td>33.1</td><td>43.4</td><td>34.7</td><td>47.2</td><td>34.2</td><td>49.5</td><td>35.1</td></tr>
             <tr><td>Diffusion-CP</td><td>9.95</td><td>99.2</td><td>90.1</td><td>93.5</td><td>89.1</td><td>68.3</td><td>64.0</td><td>79.6</td><td>70.7</td></tr>
-            <tr><td>Diffusion-EP</td><td>8.52</td><td>99.1</td><td>90.1</td><td>93.5</td><td>89.5</td><td>68.1</td><td>59.0</td><td>80.3</td><td>71.8</td></tr>
+            <tr><td>Diffusion-EP</td><td>8.52</td><td>99.1</td><td>90.1</td><td>93.5</td><td>89.5</td><td>68.1</td><td>65.9</td><td>80.8</td><td>71.8</td></tr>
             <tr class="highlight"><td>Diffusion-EMS (Ours)</td><td>6.22</td><td><strong>99.8</strong></td><td><strong>90.1</strong></td><td><strong>99.4</strong></td><td><strong>90.1</strong></td><td><strong>75.8</strong></td><td>67.3</td><td><strong>85.7</strong></td><td><strong>76.3</strong></td></tr>
           </tbody>
         </table>
@@ -516,7 +518,7 @@
 <section id="robot">
   <div class="section-inner">
     <h2>Real-World Validation</h2>
-    <p class="section-subtitle">Franka FR3 with suction gripper · ten physical packing trials</p>
+    <p class="section-subtitle">Franka FR3 with suction gripper · 20 packing trials + 20 preference trials</p>
 
     <div class="robot-grid">
       <div>
@@ -530,7 +532,7 @@
         ></video>
         <div class="success-rate-big">
           <div class="sr-num">80%</div>
-          <div class="sr-label">Task success rate · 8 of 10 trials</div>
+          <div class="sr-label">Task success rate · 16 of 20 packing trials · 15 of 20 preference trials</div>
         </div>
       </div>
       <div>
